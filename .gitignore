@@ -13,3 +13,5 @@ node_modules/
 dist/
 *.tgz
 *.zip
+
+examples/
