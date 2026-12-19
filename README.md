@@ -1,11 +1,14 @@
 > [!NOTE]
-> **Tillkits is in a testing phase.** The package is published under the `beta` tag, so for now install it with:
+> **Tillkits is in a testing phase.** Install it with:
 >
 > ```bash
 > npm install tillkits@beta
 > ```
 >
-> Things may change before a stable release. See [Status](#status) for what has been tested, and please open an issue if something does not match.
+> Use **0.1.2 or newer**. Versions 0.1.0 and 0.1.1 had packaging errors (no `tillkits` command) and are deprecated. To update: `npm install tillkits@latest`.
+>
+> Things may change before a stable release. See [Status](#status) for what has been tested, and please open an issue if something does not match. Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
 
 # tillkits
 
@@ -13,8 +16,8 @@
 
 Start with one provider and add more as you grow, without rewriting your checkout. Tillkits gives your Node.js app one payments layer for Africa, so you can launch quickly, expand to new countries and currencies later, and avoid the usual ways of double-charging a customer or losing a sale. It is built for developers anywhere, including teams outside Africa selling to African customers.
 
-- **One interface, many providers.** `initialize()` and `verify()` behave the same across providers. Switching is one word.
-- **A webhook route in one line.** Signature checking, de-duplication, confirmation with the provider and the right HTTP status, handled for you.
+- **Built to scale.** `initialize()` and `verify()` behave the same across providers. Begin with one, and add another for new markets, higher success rates or a fallback by registering it and changing one word.
+
 - **Logs you can debug from.** Structured, with a delivery id on every webhook, and secrets, emails and phone numbers redacted by default.
 - **A `doctor` command.** It sends signed test events to your server and tells you what is misconfigured, before a real customer finds out.
 - **Safe by default.** Raw-body signature checks, replay protection, crash-safe de-duplication, and a reconciler for webhooks that never arrive.
@@ -42,6 +45,9 @@ app.post(
 
 Please run `doctor` and one sandbox payment per provider before going live, and open an issue if something does not match.
 
+
+
+
 ## Install
 
 Requires Node.js 20 or newer.
@@ -49,13 +55,13 @@ Requires Node.js 20 or newer.
 ```bash
 npm install tillkits@beta
 ```
-Tillkits is in beta, so the `@beta` tag is needed for now. This will change once a stable version is published.
+
+Tillkits is in beta, so the `@beta` tag is the one to use for now. This will change once a stable version is published.
 
 ```ts
 import { createPayments, Paystack } from "tillkits";
 ```
 
-Repository examples import the local build output. Applications that install the package should import from `"tillkits"`.
 
 ## Quick start
 
@@ -405,10 +411,10 @@ const results = await runDoctor({
 });
 ```
 
-Or from the command line, after building:
+Or from the command line:
 
 ```bash
-node dist/src/cli/doctor.js doctor --url https://your-tunnel.example/webhooks
+npx tillkits doctor --url https://your-tunnel.example/webhooks
 ```
 
 It reads `WEBHOOK_URL` (or `BASE_URL` plus `/webhooks`), `PAYSTACK_WEBHOOK_SECRET` (or `PAYSTACK_SECRET_KEY` for the legacy header), `FLW_SECRET_HASH` and `BACHS_WEBHOOK_SECRET` from the environment or `--env <path>`. Providers without a secret are skipped. The CLI is not yet declared as a package `bin`.
@@ -417,7 +423,8 @@ Test events use references that start with `tillkit_test_`. `isTestEvent(event)`
 
 ## Express example
 
-The [Express example](examples/express/server.mjs) runs sandbox checkouts for whichever providers you configure and receives all webhooks on one `/webhooks` URL. It also shows Redis or Postgres de-duplication (from `REDIS_URL` or `DATABASE_URL`), the reconciler, the optional IP allow-list, and structured logging. It imports `../../dist/src/index.js`, so build the library first.
+The [Express example](examples/express/server.mjs) runs sandbox checkouts for whichever providers you configure and receives all webhooks on one `/webhooks` URL. It also shows Redis or Postgres de-duplication (from `REDIS_URL` or `DATABASE_URL`), the reconciler, the optional IP allow-list, and structured logging. It imports `tillkits` through a local `file:` link, so build the library first.
+
 
 ```bash
 npm run build                      # from the repository root

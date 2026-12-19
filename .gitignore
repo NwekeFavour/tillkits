@@ -8,3 +8,8 @@ node_modules/
 
 # Build output
 # dist/
+.env
+node_modules/
+dist/
+*.tgz
+*.zip

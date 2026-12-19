@@ -1,0 +1,11 @@
+{
+  "name": "payments-example-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
